@@ -23,8 +23,12 @@ const CartItem = ({item}) => {
             <button
                 className="p-2 rounded-full transition-colors duration-300 hover:bg-red-100"
                 onClick={function (e) {
-                    e.preventDefault()
-                    handleDeleteItem(item.pizzaId)
+                    try {
+                        e.preventDefault();
+                        handleDeleteItem(item.pizzaId);
+                    } catch (error) {
+                        console.log(error);
+                    }
                 }}
             >
                 <Trash2 size={24} />

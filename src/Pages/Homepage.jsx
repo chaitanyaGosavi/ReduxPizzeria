@@ -9,16 +9,20 @@ const Homepage = () => {
 
     const userName = useSelector((state) => state.user.userName);
     console.log(userName);
-    
+
     const dispatch = useDispatch();
     const navigate = useNavigate()
     const [name, setName] = useState("");
 
-    const handleSubmit = (e) =>{
-        e.preventDefault();
-        if (name || userName) {
-            dispatch(updateUserName(name));
-            navigate("/menu");
+    const handleSubmit = (e) => {
+        try {
+            e.preventDefault();
+            if (name || userName) {
+                dispatch(updateUserName(name));
+                navigate("/menu");
+            }
+        } catch (error) {
+            console.log(error);
         }
     }
 
@@ -70,7 +74,7 @@ const Homepage = () => {
                     />}
                     <button
                         className="w-36 px-6 py-3 rounded-xl font-bold shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 bg-[#6a0505] text-[#fff8e1]"
-                        disabled = {!(name || userName)}
+                        disabled={!(name || userName)}
                         onClick={(e) => handleSubmit(e)}
                     >
                         Go to Menu

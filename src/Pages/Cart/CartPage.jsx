@@ -15,7 +15,6 @@ const CartPage = () => {
         e.preventDefault();
         dispatch(clearCart());
         navigate("/cart/OrderSucces");
-
     }
 
     return (
@@ -46,8 +45,12 @@ const CartPage = () => {
                         </button>
                         <button
                             onClick={(e) => {
-                                e.preventDefault();
-                                dispatch(clearCart());
+                                try {
+                                    e.preventDefault();
+                                    dispatch(clearCart());
+                                } catch (error) {
+                                    console.log(error);
+                                }
                             }}
                             className="bg-none text-[#6a0505] border-2 border-[#6a0505] font-bold py-2 px-4 rounded-lg transform transition-all duration-100 hover:shadow-xl hover:bg-red-100"
                         >
